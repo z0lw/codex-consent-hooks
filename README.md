@@ -12,6 +12,28 @@ English summary: Codex lifecycle hooks (Japanese-oriented) that answer routine c
 https://github.com/z0lw/codex-consent-hooks のフックを、READMEの導入手順に沿って導入してください。
 ```
 
+## 初心者向けの軽量版
+
+Codex を使い始めたばかりなら、軽量版から始めてください。モデルを呼ばず、設定ファイルも要らない2つのフックだけを入れます。
+
+| 名前 | ファイル | イベント | 目的 |
+| --- | --- | --- | --- |
+| announce | `announce_guard.py` | Stop | 応答が「これから確認します」のような作業の予告で終わった時や、ツール呼び出しが文字として出力された時に、1ターンに1回だけ差し戻して作業を実行させる |
+| autocommit | `autocommit_agents_md.py` | PostToolUse | AGENTS.md の変更を Git に自動でコミットし、意図しない変更を戻せるようにする |
+
+```text
+https://github.com/z0lw/codex-consent-hooks の軽量版のフックを、READMEの「初心者向けの軽量版」に沿って導入してください。
+```
+
+導入手順（Codex 向け）:
+
+1. このリポジトリを `~/codex-consent-hooks`（利用者の指定があればその場所）へ clone する。
+2. `python3 install.py --light` を実行する。既存のフックは残り、変更前に `hooks.json` のバックアップが作られる。
+3. `~/.codex` が Git で管理されていなければ、利用者に了承を得てから `git -C ~/.codex init` を行い、`AGENTS.md` だけを追加してコミットする。autocommit は、Git で管理している `AGENTS.md` だけをコミットする。
+4. Codex を再起動してもらい、新しいフックの確認が表示されたら内容を見て有効にしてもらう。
+
+全部のフックに切り替える時は `python3 install.py`、取り外しは `python3 install.py --uninstall` です。
+
 ## フックと目的
 
 | 名前 | ファイル | イベント | 目的 |
